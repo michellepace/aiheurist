@@ -10,3 +10,7 @@ pre-commit:
       glob: "**/*.md"
       run: npx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
+
+    prettier: # config: .prettierrc, .prettierignore
+      run: npx prettier --ignore-unknown --write {staged_files}
+      stage_fixed: true

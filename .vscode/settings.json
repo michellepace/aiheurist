@@ -5,8 +5,14 @@
   "window.commandCenter": true,
   "editor.colorDecorators": true,
 
-  // Markdownlint
+  // PRETTIER (config: .prettierrc)
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "prettier.documentSelectors": ["**/*.css"], // format *.css in tailwindcss mode
+
+  // Markdownlint (markdown is in .prettierignore)
   "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
     "editor.codeActionsOnSave": {
       "source.fixAll.markdownlint": "explicit"
     }
