@@ -11,21 +11,25 @@ pre-commit:
       run: npx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
 
-    - name: eslint # config: eslint.config.mjs; before Prettier, whose formatting wins
-      glob: "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
-      run: npx eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
-      stage_fixed: true
+    - name: lint-and-format
+      group:
+        piped: true # a lint error stops the group before Prettier moves lines
+        jobs:
+          - name: eslint # config: eslint.config.mjs; before Prettier
+            glob: "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+            run: npx eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
+            stage_fixed: true
 
-    - name: prettier # config: .prettierrc, .prettierignore
-      run: npx prettier --ignore-unknown --write {staged_files}
-      stage_fixed: true
+          - name: prettier # config: .prettierrc, .prettierignore
+            run: npx prettier --ignore-unknown --write {staged_files}
+            stage_fixed: true
 
-    - name: lint-all # checks the whole project, not just staged files
-      glob:
-        - "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
-        - "tsconfig.json"
-        - "package-lock.json"
-      run: npm run lint
+          - name: eslint-all # checks the whole project, not just staged files
+            glob:
+              - "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+              - "tsconfig.json"
+              - "package-lock.json"
+            run: npm run lint
 
     - name: typecheck # config: tsconfig.json; checks the whole project
       glob:
