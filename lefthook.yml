@@ -14,3 +14,10 @@ pre-commit:
     prettier: # config: .prettierrc, .prettierignore
       run: npx prettier --ignore-unknown --write {staged_files}
       stage_fixed: true
+
+    typecheck: # config: tsconfig.json; checks the whole project
+      glob:
+        - "**/*.{ts,tsx,mts}"
+        - "tsconfig.json"
+        - "package-lock.json"
+      run: npm run typecheck

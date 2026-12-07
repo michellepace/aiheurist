@@ -12,7 +12,8 @@
     "lint": "eslint",
     "lint:md": "markdownlint-cli2 '**/*.md' --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit --pretty"
   },
   "dependencies": {
     "next": "16.5.1",
