@@ -1,0 +1,6 @@
+{
+  "recommendations": [
+    "anthropic.claude-code", // Anthropic Claude Code
+    "davidanson.vscode-markdownlint" // Markdown linter
+  ]
+}

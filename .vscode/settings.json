@@ -1,0 +1,14 @@
+{
+  // General editor settings
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "on",
+  "window.commandCenter": true,
+  "editor.colorDecorators": true,
+
+  // Markdownlint
+  "[markdown]": {
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    }
+  }
+}
