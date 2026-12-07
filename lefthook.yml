@@ -1,0 +1,12 @@
+glob_matcher: doublestar # ** also matches root files
+
+pre-commit:
+  skip:
+    - merge # commits already checked
+    - rebase # commits already checked
+
+  commands:
+    markdown-lint: # config: .markdownlint-cli2.yaml
+      glob: "**/*.md"
+      run: npx markdownlint-cli2 --fix {staged_files}
+      stage_fixed: true
