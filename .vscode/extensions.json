@@ -3,6 +3,7 @@
     "anthropic.claude-code", // Anthropic Claude Code
     "davidanson.vscode-markdownlint", // Markdown linter
     "bradlc.vscode-tailwindcss", // Tailwind CSS IntelliSense
-    "esbenp.prettier-vscode" // Prettier code formatter
+    "esbenp.prettier-vscode", // Prettier code formatter
+    "dbaeumer.vscode-eslint" // ESLint
   ]
 }

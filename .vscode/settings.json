@@ -10,6 +10,11 @@
   "editor.formatOnSave": true,
   "prettier.documentSelectors": ["**/*.css"], // format *.css in tailwindcss mode
 
+  // ESLINT (config: eslint.config.mjs)
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit" // apply ESLint auto-fixes on save
+  },
+
   // Markdownlint (markdown is in .prettierignore)
   "[markdown]": {
     "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",

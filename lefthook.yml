@@ -5,17 +5,29 @@ pre-commit:
     - merge # commits already checked
     - rebase # commits already checked
 
-  commands:
-    markdown-lint: # config: .markdownlint-cli2.yaml
+  jobs: # run in order, one at a time
+    - name: markdown-lint # config: .markdownlint-cli2.yaml
       glob: "**/*.md"
       run: npx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
 
-    prettier: # config: .prettierrc, .prettierignore
+    - name: eslint # config: eslint.config.mjs; before Prettier, whose formatting wins
+      glob: "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+      run: npx eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
+      stage_fixed: true
+
+    - name: prettier # config: .prettierrc, .prettierignore
       run: npx prettier --ignore-unknown --write {staged_files}
       stage_fixed: true
 
-    typecheck: # config: tsconfig.json; checks the whole project
+    - name: lint-all # checks the whole project, not just staged files
+      glob:
+        - "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"
+        - "tsconfig.json"
+        - "package-lock.json"
+      run: npm run lint
+
+    - name: typecheck # config: tsconfig.json; checks the whole project
       glob:
         - "**/*.{ts,tsx,mts}"
         - "tsconfig.json"
