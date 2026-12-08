@@ -1,7 +1,8 @@
 gitignore: true
 
 ignores:
-  - AGENTS.md # vendor-owned: rewritten by `next dev`
+  - AGENTS.md # vendored: `next dev`
+  - .claude/skills/playwright-cli/** # vendored: `playwright-cli install --skills`
 
 config:
   default: true # Enable all rules by default
