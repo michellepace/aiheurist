@@ -1,5 +1,5 @@
 import js from "@eslint/js";
-import { defineConfig, globalIgnores } from "eslint/config";
+import { defineConfig } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
@@ -7,7 +7,7 @@ import tseslint from "typescript-eslint";
 
 // eslint-config-next already registers jsx-a11y but enables only 6 of its
 // rules. Reuse its copy: installing the plugin directly fails on ESLint 10
-// peer deps.
+// peer deps. Remove once eslint-plugin-jsx-a11y supports ESLint 10.
 const jsxA11y = nextVitals.find((c) => c.plugins?.["jsx-a11y"]).plugins[
   "jsx-a11y"
 ];
@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
 
-  // Type-aware rules (they ask the TypeScript compiler, like tsc does)
+  // TS files only: type-aware rules fail on files outside tsconfig
   {
     files: ["**/*.{ts,tsx,mts}"],
     extends: [
@@ -74,15 +74,6 @@ const eslintConfig = defineConfig([
   },
 
   prettier, // last: turns off rules that clash with Prettier
-
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
 ]);
 
 export default eslintConfig;
