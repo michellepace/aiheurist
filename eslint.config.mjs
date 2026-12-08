@@ -49,6 +49,8 @@ const eslintConfig = defineConfig([
       ],
       // Fires on common correct React code such as onClick={() => setX(1)}
       "@typescript-eslint/no-confusing-void-expression": "off",
+      // Type-only imports must say so: import type { Metadata } from "next"
+      "@typescript-eslint/consistent-type-imports": "error",
     },
   },
 
