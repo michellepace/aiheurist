@@ -1,5 +1,8 @@
 gitignore: true
 
+ignores:
+  - AGENTS.md # vendor-owned: rewritten by `next dev`
+
 config:
   default: true # Enable all rules by default
 
