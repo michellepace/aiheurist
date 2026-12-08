@@ -34,6 +34,7 @@ const eslintConfig = defineConfig([
       // Useful type-aware rules that are in no preset
       "@typescript-eslint/switch-exhaustiveness-check": "error",
       "@typescript-eslint/require-array-sort-compare": "error",
+      "@typescript-eslint/no-unsafe-type-assertion": "error",
       // Allow numbers in template strings, e.g. `${count} items`. The rest
       // must be listed: unlisted options fall back to the lenient defaults.
       "@typescript-eslint/restrict-template-expressions": [
