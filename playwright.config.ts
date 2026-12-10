@@ -9,9 +9,10 @@ export default defineConfig({
   testDir: "./tests-e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI
-    ? [["html", { open: "never" }], ["github"]]
-    : [["html", { open: "never" }], ["list"]],
+  reporter: [
+    ["html", { open: "never" }],
+    process.env.CI ? ["github"] : ["list"],
+  ],
   use: {
     baseURL,
     trace: "on-first-retry",
