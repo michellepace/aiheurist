@@ -26,7 +26,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["iPhone 11"] } }, // Safari (WebKit)
+    { name: "mobile", use: { ...devices["Pixel 7"] } }, // Chromium: no WebKit install
   ],
   // Local runs: a production build, as Vercel serves, on port 3100 so it
   // doesn't clash with `next dev` on 3000
