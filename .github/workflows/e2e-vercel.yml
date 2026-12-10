@@ -1,0 +1,83 @@
+name: E2E (Vercel)
+run-name: E2E on ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }} · ${{ github.event.client_payload.git.ref }}
+
+# Vercel dispatches this after every successful deployment. "E2E on Preview"
+# is a required check; "E2E on Production" only reports, as the site is live.
+# Runs from main's copy: edits take effect only once merged.
+# client_payload fields: https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events
+
+permissions:
+  contents: read
+  statuses: write
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.client_payload.git.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Playwright
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    env:
+      # Must match the required check name in the branch ruleset
+      CONTEXT: E2E on ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }}
+      SHA: ${{ github.event.client_payload.git.sha }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+    steps:
+      # Dispatch runs belong to main: post statuses to the deployed commit
+      - name: Report pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA"
+          -f state=pending -f context="$CONTEXT" -f target_url="$RUN_URL"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHA }} # default would be main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        timeout-minutes: 5 # apt has hung here before
+        run: npx playwright install --with-deps chromium webkit # desktop, mobile
+
+      - name: Run Playwright tests
+        run: npm run test:e2e
+        env:
+          BASE_URL: ${{ github.event.client_payload.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }} # save the report even if tests failed
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Report result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          case "$JOB_STATUS" in
+            success) state=success ;;
+            failure) state=failure ;;
+            *) state=error ;; # cancelled
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+            -f state="$state" -f context="$CONTEXT" -f target_url="$RUN_URL"
