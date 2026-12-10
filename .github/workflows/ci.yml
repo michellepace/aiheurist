@@ -1,4 +1,4 @@
-name: Lint & Type (eslint, prettier, markdownlint, tsc)
+name: CI
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ on:
 
 jobs:
   lint-type:
-    name: Run Lint & Type Checks
+    name: Lint & Typecheck
     timeout-minutes: 10
     runs-on: ubuntu-latest
 
