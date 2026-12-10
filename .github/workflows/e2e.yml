@@ -1,11 +1,7 @@
 name: e2e
 run-name: e2e / Vercel ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }} · ${{ github.event.client_payload.git.ref }}
 
-# Vercel dispatches this after every successful deployment. The PR sees it as
-# "e2e / Vercel Preview" (required check) and main as "e2e / Vercel Production"
-# (only reports, as the site is live). That name is CONTEXT below.
-# Runs from main's copy: edits take effect only once merged.
-# client_payload fields: https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events
+# Runs main's copy of this file: edits take effect only once merged.
 
 permissions:
   contents: read
@@ -26,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Name on the PR; must match the required check in the branch ruleset
-      CONTEXT: e2e / Vercel ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }}
+      CONTEXT: e2e on Vercel ${{ github.event.client_payload.environment == 'production' && 'production' || 'preview' }}
       DESCRIPTION: Playwright on the deployed site
       SHA: ${{ github.event.client_payload.git.sha }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
