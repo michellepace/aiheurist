@@ -12,9 +12,12 @@
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix --max-warnings 0",
     "lint:md": "markdownlint-cli2 '**/*.md' --fix",
+    "lint:md:check": "markdownlint-cli2 '**/*.md'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "next typegen && tsc --noEmit --pretty"
+    "typecheck": "next typegen && tsc --noEmit --pretty",
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -23,6 +26,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19",

@@ -40,3 +40,7 @@ next-env.d.ts
 
 # Playwright CLI output
 .playwright-cli/
+
+# Playwright test output
+/test-results/
+/playwright-report/
