@@ -9,9 +9,10 @@ export default defineConfig({
   testDir: "./tests-e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI
-    ? [["html", { open: "never" }], ["github"]]
-    : [["html", { open: "never" }], ["list"]],
+  reporter: [
+    ["html", { open: "never" }],
+    process.env.CI ? ["github"] : ["list"],
+  ],
   use: {
     baseURL,
     trace: "on-first-retry",
@@ -25,7 +26,7 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["iPhone 11"] } }, // Safari (WebKit)
+    { name: "mobile", use: { ...devices["Pixel 7"] } }, // Chromium: no WebKit install
   ],
   // Local runs: a production build, as Vercel serves, on port 3100 so it
   // doesn't clash with `next dev` on 3000

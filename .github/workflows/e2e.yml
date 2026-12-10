@@ -52,7 +52,7 @@ jobs:
 
       - name: Install Playwright browsers
         timeout-minutes: 5 # apt has hung here before
-        run: npx playwright install --with-deps chromium webkit # desktop, mobile
+        run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
         run: npm run test:e2e
