@@ -1,8 +1,9 @@
-name: E2E (Vercel)
-run-name: E2E on ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }} · ${{ github.event.client_payload.git.ref }}
+name: e2e
+run-name: e2e / Vercel ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }} · ${{ github.event.client_payload.git.ref }}
 
-# Vercel dispatches this after every successful deployment. "E2E on Preview"
-# is a required check; "E2E on Production" only reports, as the site is live.
+# Vercel dispatches this after every successful deployment. The PR sees it as
+# "e2e / Vercel Preview" (required check) and main as "e2e / Vercel Production"
+# (only reports, as the site is live). That name is CONTEXT below.
 # Runs from main's copy: edits take effect only once merged.
 # client_payload fields: https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events
 
@@ -20,12 +21,13 @@ concurrency:
 
 jobs:
   e2e:
-    name: Playwright
+    name: Vercel ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }}
     timeout-minutes: 15
     runs-on: ubuntu-latest
     env:
-      # Must match the required check name in the branch ruleset
-      CONTEXT: E2E on ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }}
+      # Name on the PR; must match the required check in the branch ruleset
+      CONTEXT: e2e / Vercel ${{ github.event.client_payload.environment == 'production' && 'Production' || 'Preview' }}
+      DESCRIPTION: Playwright on the deployed site
       SHA: ${{ github.event.client_payload.git.sha }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
@@ -37,6 +39,7 @@ jobs:
         run: >
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA"
           -f state=pending -f context="$CONTEXT" -f target_url="$RUN_URL"
+          -f description="$DESCRIPTION"
 
       - uses: actions/checkout@v7
         with:
@@ -80,4 +83,5 @@ jobs:
             *) state=error ;; # cancelled
           esac
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
-            -f state="$state" -f context="$CONTEXT" -f target_url="$RUN_URL"
+            -f state="$state" -f context="$CONTEXT" -f target_url="$RUN_URL" \
+            -f description="$DESCRIPTION"
