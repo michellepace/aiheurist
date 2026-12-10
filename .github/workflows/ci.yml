@@ -37,8 +37,8 @@ jobs:
       - name: Run Prettier format check
         run: npm run format:check
 
-      - name: Run markdownlint (no --fix)
-        run: npx markdownlint-cli2 "**/*.md"
+      - name: Run markdownlint
+        run: npm run lint:md:check
 
       # next typegen creates the route types (LayoutProps etc.) tsc needs
       - name: Run TypeScript type check
