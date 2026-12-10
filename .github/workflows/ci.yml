@@ -16,7 +16,7 @@ on:
 
 jobs:
   lint-type:
-    name: Lint & Typecheck
+    name: lint & typecheck
     timeout-minutes: 10
     runs-on: ubuntu-latest
 
